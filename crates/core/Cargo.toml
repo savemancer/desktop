@@ -1,0 +1,20 @@
+[package]
+name = "savemancer-core"
+description = "Save discovery, backups and module integrity for the Savemancer desktop app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = "0.22"
+glob = "0.3"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+ureq = "3"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

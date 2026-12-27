@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window. File access goes only through the app's own commands, which allow found or picked saves.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
