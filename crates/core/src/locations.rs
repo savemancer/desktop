@@ -119,7 +119,7 @@ pub fn find_saves(locations: &[String], patterns: &[String], env: &Env) -> Vec<F
         }
         seen.push(key);
         let modified = meta.modified().ok().and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map_or(0, |d| d.as_millis() as u64);
-        found.push(FoundSave { path: path.to_string_lossy().into_owned(), name: name.to_owned(), size: meta.len(), modified });
+        found.push(FoundSave { path: display_path(path), name: name.to_owned(), size: meta.len(), modified });
     };
 
     for location in locations {
@@ -139,6 +139,12 @@ pub fn find_saves(locations: &[String], patterns: &[String], env: &Env) -> Vec<F
     }
     found.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| a.path.cmp(&b.path)));
     found
+}
+
+/// Globs mix `/` and `\\` on Windows; the UI shows (and sends back) one consistent form.
+fn display_path(path: &Path) -> String {
+    let s = path.to_string_lossy();
+    if cfg!(windows) { s.replace('/', "\\") } else { s.into_owned() }
 }
 
 /// File patterns may contain `*` (a wildcard) and `<Name>` (also a wildcard).
@@ -245,7 +251,7 @@ mod tests {
 
         let worlds = find_saves(&["~/.minecraft/saves/<World>/level.dat  (Linux)".into()], &["level.dat".into()], &env);
         assert_eq!(worlds.len(), 1);
-        assert!(worlds[0].path.ends_with("My World/level.dat"));
+        assert!(Path::new(&worlds[0].path).ends_with("My World/level.dat"));
     }
 
     #[test]
