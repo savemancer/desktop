@@ -17,7 +17,7 @@ Game support comes from the open [Savemancer modules](https://github.com/saveman
 
 ## Download
 
-Installers are attached to [Releases](https://github.com/savemancer/savemancer-desktop/releases):
+Installers are attached to [Releases](https://github.com/savemancer/desktop/releases):
 
 | System | File |
 |---|---|

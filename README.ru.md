@@ -17,7 +17,7 @@
 
 ## Скачать
 
-Установщики лежат в [Releases](https://github.com/savemancer/savemancer-desktop/releases):
+Установщики лежат в [Releases](https://github.com/savemancer/desktop/releases):
 
 | Система | Файл |
 |---|---|
